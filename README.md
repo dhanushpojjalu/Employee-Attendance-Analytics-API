@@ -54,3 +54,23 @@ $env:MONGO_DB = "attendance_db"
 Set `MONGO_URI` to your MongoDB Atlas connection string when using Atlas. Keep credentials and local `.env` files out of version control. Open `http://127.0.0.1:8000/docs` to explore the API.
 
 The optional `python sample_seed.py` command loads sample documents into the configured database and replaces its `employees` and `attendance_logs` collections.
+
+
+## High-Level Architecture
+
+```mermaid
+flowchart TD
+    C[API client or Swagger UI] --> R[FastAPI routers]
+    R --> V[Request validation schemas]
+    V --> E[Employee service]
+    V --> A[Attendance service]
+    V --> N[Analytics and explain services]
+    E --> DB[(MongoDB employees)]
+    A --> DB
+    A --> LOG[(MongoDB attendance logs)]
+    N --> DB
+    N --> LOG
+    N --> RESP[Aggregated reports and query statistics]
+```
+
+The API separates HTTP routing and validation from the business logic. Attendance services calculate shift-aware metrics and record correction history; analytics services use MongoDB aggregation pipelines to summarize the stored records. For implementation details, see the [data model](DATA_MODEL.md), [design decisions](DECISIONS.md), and [OpenAPI specification](openapi.yaml). Use synthetic records in any public demonstration.
