@@ -74,3 +74,14 @@ flowchart TD
 ```
 
 The API separates HTTP routing and validation from the business logic. Attendance services calculate shift-aware metrics and record correction history; analytics services use MongoDB aggregation pipelines to summarize the stored records. For implementation details, see the [data model](DATA_MODEL.md), [design decisions](DECISIONS.md), and [OpenAPI specification](openapi.yaml). Use synthetic records in any public demonstration.
+
+
+## Continuous integration
+
+[![API CI](https://github.com/dhanushpojjalu/Employee-Attendance-Analytics-API/actions/workflows/ci.yml/badge.svg)](https://github.com/dhanushpojjalu/Employee-Attendance-Analytics-API/actions/workflows/ci.yml)
+
+The workflow uses a disposable MongoDB 7 service and a dedicated CI database. It checks Python compilation, the health endpoint, OpenAPI availability, invalid employee input, employee creation and persistence using synthetic data. It does not read or modify a production database.
+
+## Reviewer walkthrough
+
+After following the local setup, visit `http://127.0.0.1:8000/docs` for interactive Swagger documentation. Check `/health`, create a synthetic employee using the documented schema, then try the attendance and analytics endpoints. The included sample seed provides fictional records for exploring aggregation behavior. Use a dedicated local database rather than real employee records.
